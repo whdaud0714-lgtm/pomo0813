@@ -207,6 +207,24 @@ exerciseTableBody.addEventListener("input", (e) => {
   updateTotalKcal();
 });
 
+exerciseTableBody.addEventListener("click", (e) => {
+  if (!e.target.classList.contains("delete-btn")) return;
+
+  const tr = e.target.closest("tr");
+  const inputs = getTimeInputs();
+  const index = inputs.indexOf(tr.querySelector(".time-input"));
+
+  Object.keys(recordData).forEach((key) => {
+    if (recordData[key].length > index) {
+      recordData[key].splice(index, 1);
+    }
+  });
+
+  tr.remove();
+  loadSelectedDate();
+  if (!calendarPopup.hidden) renderCalendar();
+});
+
 function markInvalid(input) {
   input.classList.add("input-error");
   input.focus();
@@ -244,7 +262,15 @@ addExerciseBtn.addEventListener("click", () => {
   timeInput.min = "0";
   inputTd.appendChild(timeInput);
 
-  tr.append(nameTd, kcalTd, inputTd);
+  const deleteTd = document.createElement("td");
+  const deleteBtn = document.createElement("button");
+  deleteBtn.type = "button";
+  deleteBtn.className = "delete-btn";
+  deleteBtn.setAttribute("aria-label", "삭제");
+  deleteBtn.textContent = "×";
+  deleteTd.appendChild(deleteBtn);
+
+  tr.append(nameTd, kcalTd, inputTd, deleteTd);
   exerciseTableBody.appendChild(tr);
 
   newExerciseNameInput.value = "";
