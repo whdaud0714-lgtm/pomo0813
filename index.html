@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>운동 기록기</title>
+<link rel="stylesheet" href="index.css">
+</head>
+<body>
+  <div class="app">
+    <div class="calendar-control">
+      <button class="calendar-icon-btn" type="button" id="calendar-toggle" aria-label="달력 열기">📅</button>
+      <div class="calendar-popup" id="calendar-popup" hidden>
+        <div class="calendar-nav">
+          <button class="calendar-nav-btn" type="button" id="prev-month" aria-label="이전 달">‹</button>
+          <span id="calendar-month-label"></span>
+          <button class="calendar-nav-btn" type="button" id="next-month" aria-label="다음 달">›</button>
+        </div>
+        <div class="calendar-weekdays">
+          <span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span><span>일</span>
+        </div>
+        <div class="calendar-grid" id="calendar-grid"></div>
+      </div>
+    </div>
+
+    <header class="app-header">
+      <h1>운동 기록기</h1>
+      <p class="selected-date" id="selected-date-label"></p>
+    </header>
+
+    <section class="exercise-panel">
+      <table class="exercise-table">
+        <thead>
+          <tr>
+            <th>운동 종류</th>
+            <th>시간당 칼로리 소모량</th>
+            <th>운동 시간(분)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr data-kcal-per-hour="600">
+            <td>달리기</td>
+            <td>600 kcal</td>
+            <td><input type="number" class="time-input" placeholder="0" min="0"></td>
+          </tr>
+          <tr data-kcal-per-hour="300">
+            <td>걷기</td>
+            <td>300 kcal</td>
+            <td><input type="number" class="time-input" placeholder="0" min="0"></td>
+          </tr>
+          <tr data-kcal-per-hour="500">
+            <td>자전거</td>
+            <td>500 kcal</td>
+            <td><input type="number" class="time-input" placeholder="0" min="0"></td>
+          </tr>
+          <tr data-kcal-per-hour="700">
+            <td>수영</td>
+            <td>700 kcal</td>
+            <td><input type="number" class="time-input" placeholder="0" min="0"></td>
+          </tr>
+          <tr data-kcal-per-hour="450">
+            <td>웨이트 트레이닝</td>
+            <td>450 kcal</td>
+            <td><input type="number" class="time-input" placeholder="0" min="0"></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="add-exercise">
+        <input type="text" class="new-exercise-name" placeholder="운동 이름">
+        <input type="number" class="new-exercise-kcal" placeholder="칼로리/시간" min="0">
+        <button type="button" class="add-exercise-btn" id="add-exercise-btn">+ 추가</button>
+      </div>
+
+      <div class="total-calories">
+        <div class="view-select">
+          <button class="view-btn active" type="button" data-view="daily">일간</button>
+          <button class="view-btn" type="button" data-view="weekly">주간</button>
+          <button class="view-btn" type="button" data-view="monthly">월간</button>
+        </div>
+        <div class="total-calories-value">
+          <span id="total-label">일간 총 칼로리 소모량</span>
+          <strong id="total-kcal">0 kcal</strong>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="index.js"></script>
+</body>
+</html>
